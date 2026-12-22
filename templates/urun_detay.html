@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ urun.ad }} | Ateş Coffee{% endblock %}
+{% block description %}{{ urun.aciklama }}{% endblock %}
+
+{% block content %}
+<section class="bolum bolum-detay">
+    <div class="konteyner">
+        <a href="{{ url_for('menu', kategori=urun.kategori) }}" class="geri-link">&larr; {{ urun.kategori }}</a>
+
+        <div class="detay-izgara">
+            <div class="detay-gorsel">
+                <img src="{{ url_for('static', filename='images/' ~ urun.resim) }}" alt="{{ urun.ad }}">
+            </div>
+
+            <div class="detay-bilgi">
+                <span class="kategori-etiket">{{ urun.kategori }}</span>
+                <h1>{{ urun.ad }}</h1>
+                <p class="detay-fiyat">{{ urun.fiyat }} TL</p>
+                <p class="detay-metin">{{ urun.detay }}</p>
+
+                <div class="detay-meta">
+                    <div>
+                        <span class="meta-baslik">Porsiyon</span>
+                        <strong>{{ urun.boyut }}</strong>
+                    </div>
+                    <div>
+                        <span class="meta-baslik">Hazırlanış</span>
+                        <strong>Sipariş üzerine taze</strong>
+                    </div>
+                </div>
+
+                <div class="detay-aksiyon">
+                    <button type="button" class="btn btn-birincil ekle-btn-buyuk"
+                            data-id="{{ urun.id }}"
+                            data-ad="{{ urun.ad }}"
+                            data-fiyat="{{ urun.fiyat }}"
+                            data-resim="{{ url_for('static', filename='images/' ~ urun.resim) }}">
+                        Sepete Ekle
+                    </button>
+                    <a href="{{ url_for('menu') }}" class="btn btn-ikincil">Menüye Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if benzerler %}
+<section class="bolum bolum-yumusak">
+    <div class="konteyner">
+        <div class="bolum-baslik">
+            <h2>Aynı Kategoriden</h2>
+        </div>
+        <div class="urun-izgara urun-izgara-iki">
+            {% for b in benzerler %}
+            <article class="urun-kart">
+                <a href="{{ url_for('urun_detay', urun_id=b.id) }}" class="urun-gorsel-kutu">
+                    <img src="{{ url_for('static', filename='images/' ~ b.resim) }}" alt="{{ b.ad }}" loading="lazy">
+                </a>
+                <div class="urun-govde">
+                    <div class="urun-ust">
+                        <h3><a href="{{ url_for('urun_detay', urun_id=b.id) }}">{{ b.ad }}</a></h3>
+                        <span class="fiyat">{{ b.fiyat }} TL</span>
+                    </div>
+                    <p class="urun-aciklama">{{ b.aciklama }}</p>
+                    <div class="urun-alt">
+                        <span class="kategori-yazi">{{ b.boyut }}</span>
+                        <button type="button" class="ekle-btn"
+                                data-id="{{ b.id }}"
+                                data-ad="{{ b.ad }}"
+                                data-fiyat="{{ b.fiyat }}"
+                                data-resim="{{ url_for('static', filename='images/' ~ b.resim) }}">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

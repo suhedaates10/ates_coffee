@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Sayfa Bulunamadı | Ateş Coffee{% endblock %}
+
+{% block content %}
+<section class="bolum hata-sayfa">
+    <div class="konteyner">
+        <p class="hata-kod">404</p>
+        <h1>Bu sayfa bulunamadı</h1>
+        <p class="alt-yazi">Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.</p>
+        <div class="hero-butonlar hata-butonlar">
+            <a href="{{ url_for('anasayfa') }}" class="btn btn-birincil">Anasayfaya Dön</a>
+            <a href="{{ url_for('menu') }}" class="btn btn-ikincil">Menüyü Gör</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

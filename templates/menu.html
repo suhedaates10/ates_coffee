@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Menü | Ateş Coffee{% endblock %}
+{% block description %}Sıcak kahveler, soğuk içecekler ve günlük tatlılarımızı keşfedin.{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <div class="konteyner">
+        <h1>Menü</h1>
+        <p>Sıcak kahveler, serinleten soğuk içecekler ve günlük hazırlanan tatlılarımız.</p>
+    </div>
+</section>
+
+<section class="bolum bolum-menu">
+    <div class="konteyner">
+        <div class="filtre-cubugu">
+            <div class="kategori-listesi">
+                <a href="{{ url_for('menu', ara=arama) if arama else url_for('menu') }}"
+                   class="filtre-hap {% if not aktif_kategori %}aktif{% endif %}">Tümü</a>
+                {% for kat in kategoriler %}
+                <a href="{{ url_for('menu', kategori=kat, ara=arama) if arama else url_for('menu', kategori=kat) }}"
+                   class="filtre-hap {% if aktif_kategori == kat %}aktif{% endif %}">{{ kat }}</a>
+                {% endfor %}
+            </div>
+
+            <form method="get" action="{{ url_for('menu') }}" class="arama-formu">
+                {% if aktif_kategori %}
+                <input type="hidden" name="kategori" value="{{ aktif_kategori }}">
+                {% endif %}
+                <input type="search" name="ara" id="menuAra" value="{{ arama }}" placeholder="Ürün ara..." aria-label="Menüde ara">
+                <button type="submit" class="arama-btn">Ara</button>
+            </form>
+        </div>
+
+        {% if urunler %}
+        <div class="urun-izgara">
+            {% for urun in urunler %}
+            <article class="urun-kart">
+                <a href="{{ url_for('urun_detay', urun_id=urun.id) }}" class="urun-gorsel-kutu">
+                    <img src="{{ url_for('static', filename='images/' ~ urun.resim) }}" alt="{{ urun.ad }}" loading="lazy">
+                    {% if urun.etiket %}
+                    <span class="etiket">{{ urun.etiket }}</span>
+                    {% endif %}
+                </a>
+                <div class="urun-govde">
+                    <div class="urun-ust">
+                        <h3><a href="{{ url_for('urun_detay', urun_id=urun.id) }}">{{ urun.ad }}</a></h3>
+                        <span class="fiyat">{{ urun.fiyat }} TL</span>
+                    </div>
+                    <p class="urun-aciklama">{{ urun.aciklama }}</p>
+                    <div class="urun-alt">
+                        <span class="kategori-yazi">{{ urun.boyut }}</span>
+                        <button type="button" class="ekle-btn"
+                                data-id="{{ urun.id }}"
+                                data-ad="{{ urun.ad }}"
+                                data-fiyat="{{ urun.fiyat }}"
+                                data-resim="{{ url_for('static', filename='images/' ~ urun.resim) }}">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bos-durum">
+            <p>Aradığınız kriterlere uygun ürün bulunamadı.</p>
+            <a href="{{ url_for('menu') }}" class="btn btn-ikincil">Tüm Ürünleri Göster</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Ateş Coffee | Anasayfa{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <img src="{{ url_for('static', filename='images/hero_kafe.png') }}" alt="Ateş Coffee iç mekan" class="hero-gorsel">
+    <div class="hero-katman"></div>
+    <div class="konteyner hero-icerik">
+        <h1>Tatlı molaların en yumuşak hali.</h1>
+        <p class="hero-metin">Taze çekilmiş espresso, ev yapımı meyve püreleri ve her sabah fırından çıkan günlük tatlılarla Baglar'da bekliyoruz.</p>
+        <div class="hero-butonlar">
+            <a href="{{ url_for('menu') }}" class="btn btn-birincil">Menüyü Gör</a>
+            <a href="{{ url_for('iletisim') }}" class="btn btn-cerceve-acik">İletişime Geç</a>
+        </div>
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="konteyner">
+        <div class="bolum-baslik">
+            <div>
+                <h2>Öne Çıkanlar</h2>
+                <p class="alt-yazi">Müdavimlerimizin en sık tercih ettiği kahve ve tatlılar.</p>
+            </div>
+            <a href="{{ url_for('menu') }}" class="metin-link">Tüm menü &rarr;</a>
+        </div>
+
+        <div class="urun-izgara">
+            {% for urun in onecikanlar %}
+            <article class="urun-kart">
+                <a href="{{ url_for('urun_detay', urun_id=urun.id) }}" class="urun-gorsel-kutu">
+                    <img src="{{ url_for('static', filename='images/' ~ urun.resim) }}" alt="{{ urun.ad }}" loading="lazy">
+                    {% if urun.etiket %}
+                    <span class="etiket">{{ urun.etiket }}</span>
+                    {% endif %}
+                </a>
+                <div class="urun-govde">
+                    <div class="urun-ust">
+                        <h3><a href="{{ url_for('urun_detay', urun_id=urun.id) }}">{{ urun.ad }}</a></h3>
+                        <span class="fiyat">{{ urun.fiyat }} TL</span>
+                    </div>
+                    <p class="urun-aciklama">{{ urun.aciklama }}</p>
+                    <div class="urun-alt">
+                        <span class="kategori-yazi">{{ urun.kategori }}</span>
+                        <button type="button" class="ekle-btn"
+                                data-id="{{ urun.id }}"
+                                data-ad="{{ urun.ad }}"
+                                data-fiyat="{{ urun.fiyat }}"
+                                data-resim="{{ url_for('static', filename='images/' ~ urun.resim) }}">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="bolum bolum-yumusak">
+    <div class="konteyner iki-sutun">
+        <div class="hikaye-gorsel">
+            <img src="{{ url_for('static', filename='images/kafe_ic.png') }}" alt="Ateş Coffee oturma alanı" loading="lazy">
+        </div>
+        <div class="hikaye-metin">
+            <h2>Sakin bir köşe, özenle demlenen kahve</h2>
+            <p>Büyük zincirlerin gürültüsünden uzak, arkadaşlarınızla sohbet edebileceğiniz ya da kitabınızı açıp vakit geçirebileceğiniz sıcak bir alan kurduk.</p>
+            <p>Tüm tatlılarımız mutfağımızda küçük porsiyonlar halinde günlük hazırlanır, şuruplarımız yerine mevsiminde gerçek meyve püreleri kullanırız.</p>
+            <a href="{{ url_for('hakkimizda') }}" class="btn btn-ikincil">Hikayemiz</a>
+        </div>
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="konteyner bilgi-serit">
+        <div class="bilgi-kutu">
+            <h3>Taze Kavrum</h3>
+            <p>Haftalık kavrulan nitelikli çekirdeklerle her fincanda dengeli aroma.</p>
+        </div>
+        <div class="bilgi-kutu">
+            <h3>Günlük Tatlı</h3>
+            <p>San Sebastian, magnolia ve cheesecake çeşitleri her sabah yeniden çıkar.</p>
+        </div>
+        <div class="bilgi-kutu">
+            <h3>Baglar'da</h3>
+            <p>Hafta içi 09:00 - 22:30, hafta sonu 10:00 - 23:30 arası açığız.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

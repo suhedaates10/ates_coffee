@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Hakkımızda | Ateş Coffee{% endblock %}
+{% block description %} Ateş Coffee'nin hikayesi, kullandığımız malzemeler ve çalışma saatlerimiz.{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <div class="konteyner">
+        <h1>Hakkımızda</h1>
+        <p>Küçük bir kahve barı hayaliyle başlayan sıcak bir mahalle kafesi.</p>
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="konteyner iki-sutun">
+        <div class="hikaye-metin">
+            <h2>Neden Ateş?</h2>
+            <p>Ateş Coffee'yi açarken aklımızda tek bir şey vardı: ışık alan, rahat oturulan ve gerçekten iyi kahve içilen bir yer. Pembe ve krem tonlarını göz yormayan, huzurlu bir atmosfer kurmak için seçtik.</p>
+            <p>Espresso harmanımızı her hafta küçük partiler halinde kavuruyoruz. Çilekli Latte ve Iced Strawberry Matcha gibi imza içeceklerimizde hazır aroma şurupları yerine mutfağımızda yaptığımız meyve pürelerini kullanıyoruz.</p>
+            <p>İster bilgisayarınızı alıp çalışın, ister hafta sonu tatlı molası verin; kapımız herkese açık.</p>
+        </div>
+        <div class="hikaye-gorsel">
+            <img src="{{ url_for('static', filename='images/kafe_ic.png') }}" alt="Ateş Coffee kadife koltuklar ve masalar">
+        </div>
+    </div>
+</section>
+
+<section class="bolum bolum-yumusak">
+    <div class="konteyner bilgi-serit">
+        <div class="bilgi-kutu">
+            <h3>Seçili Çekirdek</h3>
+            <p>Brezilya ve Kolombiya çekirdeklerinin dengeli, yumuşak içimli harmanı.</p>
+        </div>
+        <div class="bilgi-kutu">
+            <h3>Gerçek Meyve</h3>
+            <p>Mevsiminde alınan çilek, ahududu ve taze nane ile günlük püre ve demler.</p>
+        </div>
+        <div class="bilgi-kutu">
+            <h3>Rahat Çalışma</h3>
+            <p>Prizli köşe masalar ve ücretsiz kablosuz internet imkanı.</p>
+        </div>
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="konteyner saat-kutusu">
+        <div>
+            <h2>Çalışma Saatleri</h2>
+            <p class="alt-yazi">Rezervasyon ve özel gün pastaları için bize yazabilirsiniz.</p>
+        </div>
+        <div class="saat-satirlar">
+            <div class="saat-satir"><span>Pazartesi - Cuma</span><strong>09:00 - 22:30</strong></div>
+            <div class="saat-satir"><span>Cumartesi - Pazar</span><strong>10:00 - 23:30</strong></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
